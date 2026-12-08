@@ -225,7 +225,7 @@ def template(pattern: str, number_of_iterations: Optional[int] = 1) -> str:
         )
 
         sys.tracebacklimit = 0
-        #raise KeyError
+        # raise KeyError
 
 
 def get_template_cache_stats():
@@ -249,7 +249,7 @@ def get_template_cache_stats():
     if _get_cache_setting():
         ratio = (len(_processed_template_cache) /
                  max(1, len(_template_cache))) * 100
-        hit_ratio = f"{ratio:.1f}%"
+        hit_ratio = f"{ratio: .1f}%"
     else:
         hit_ratio = "N/A (caching disabled)"
 
@@ -392,7 +392,7 @@ def benchmark_template_performance(template_name: str, iterations: int = 100):
         "cached_time_seconds": round(cached_time, 4),
         "speedup_factor": round(speedup, 2),
         "cache_efficiency": (
-            f"{((uncached_time - cached_time) / uncached_time * 100):.1f}%"
+            f"{((uncached_time - cached_time) / uncached_time * 100): .1f}%"
         )
     }
 

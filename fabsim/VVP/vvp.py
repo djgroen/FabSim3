@@ -407,46 +407,46 @@ def sif_vvp(
         sys.exit()
 
     for i in range(0, len(results_dirs)):
-      for j in range(0, len(sif_dirs)):
-        ri = results_dirs[i]
-        si = sif_dirs[j]
+        for j in range(0, len(sif_dirs)):
+            ri = results_dirs[i]
+            si = sif_dirs[j]
 
-        scores = []
+            scores = []
 
-        # use user-specified sample directories if specified,
-        # otherwise look for uq results in all directories in results_dir
-        if "items" in kwargs:
-            items = kwargs["items"]
-        else:
-            items = os.listdir("{}".format(ri))
+            # use user-specified sample directories if specified,
+            # otherwise look for uq results in all directories in results_dir
+            if "items" in kwargs:
+                items = kwargs["items"]
+            else:
+                items = os.listdir("{}".format(ri))
 
-        scores.append(sample_testing_function(ri, si, **kwargs))
+            scores.append(sample_testing_function(ri, si, **kwargs))
 
-        for item in items:
-            if os.path.isdir(os.path.join(ri, item)):
-                if os.path.isdir(os.path.join(si, item)):
-                    print(os.path.join(ri, item))
-                    print(os.path.join(si, item))
-                    scores.append(
-                        sample_testing_function(
-                            os.path.join(ri, item),
-                            os.path.join(si, item),
-                            **kwargs
+            for item in items:
+                if os.path.isdir(os.path.join(ri, item)):
+                    if os.path.isdir(os.path.join(si, item)):
+                        print(os.path.join(ri, item))
+                        print(os.path.join(si, item))
+                        scores.append(
+                            sample_testing_function(
+                                os.path.join(ri, item),
+                                os.path.join(si, item),
+                                **kwargs
+                            )
                         )
-                    )
-                else:
-                    print(
-                        "ERROR: SIF dir structure doesn't match "
-                        "results dir structure."
-                    )
+                    else:
+                        print(
+                            "ERROR: SIF dir structure doesn't match "
+                            "results dir structure."
+                        )
 
-        scores_aggregation = aggregation_function(scores, **kwargs)
+            scores_aggregation = aggregation_function(scores, **kwargs)
 
-        # update return results dict
-        sif_vvp_results.update({ri: {}})
+            # update return results dict
+            sif_vvp_results.update({ri: {}})
 
-        sif_vvp_results[ri].update(
-            {"scores": scores, "scores_aggregation": scores_aggregation}
-        )
+            sif_vvp_results[ri].update(
+                {"scores": scores, "scores_aggregation": scores_aggregation}
+            )
 
     return sif_vvp_results
