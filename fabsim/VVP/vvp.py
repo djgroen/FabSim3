@@ -318,13 +318,13 @@ def jensen_shannon_divergence(list1, list2):
 
 def cosine_similarity(list1, list2):
     """Calculates cosine similarity."""
-    import scipy
+    from scipy import spatial
 
     if list1 is None or list2 is None:
         return 0
     assert not (np.isnan(list2).any() or np.isinf(list2).any())
     assert not (np.isnan(list1).any() or np.isinf(list1).any())
-    sim = 1 - scipy.spatial.distance.cosine(list1, list2)
+    sim = 1 - spatial.distance.cosine(list1, list2)
     if np.isnan(sim):
         # the similarity is nan if no term in the document is in the vocabulary
         return 0
@@ -333,9 +333,9 @@ def cosine_similarity(list1, list2):
 
 def kl_divergence(list1, list2):
     """Calculates Kullback-Leibler divergence."""
-    import scipy
+    from scipy import stats
 
-    sim = scipy.stats.entropy(list1, list2)
+    sim = stats.entropy(list1, list2)
     return sim
 
 

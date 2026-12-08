@@ -6,6 +6,7 @@ import tempfile
 import textwrap
 import threading
 import time
+import shutil
 from pathlib import Path
 from pprint import pformat, pprint
 from shutil import copy, copyfile, rmtree
@@ -1336,7 +1337,11 @@ def campaign2ensemble(
     sweep_dir = config_path + "/SWEEP"
     local("mkdir -p {}".format(sweep_dir))
 
-    local("rm -rf {}/*".format(sweep_dir))
+    for entry in Path(sweep_dir).iterdir():
+        if entry.is_dir() and not entry.is_symlink():
+            shutil.rmtree(entry)
+        else:
+            entry.unlink()
 
     # if skip > 0: only copy the run directories run_X for X > skip to the
     # FabSim3 sweep directory. This avoids recomputing already computed samples
