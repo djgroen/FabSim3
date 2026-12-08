@@ -1,0 +1,11 @@
+#!/bin/bash --login
+#$$ -cwd
+#$$ -S /bin/bash
+#$$ -v PATH,LD_LIBRARY_PATH
+#$$ -pe mpi $cores
+#$$ -N $job_name
+#$$ -l h_rt=$job_wall_time
+#$$ -A $budget
+#$$ -P $priority 
+#$$ -m $email_notification 
+#$$ -M $email

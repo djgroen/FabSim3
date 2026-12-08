@@ -5,6 +5,11 @@ import os
 import re
 import sys
 
+#VScode debugger settings
+# import debugpy
+# debugpy.listen(("localhost", 5678))
+# print("Waiting for debugger to attach...")
+# debugpy.wait_for_client()
 
 def find_fabsim_main():
     """

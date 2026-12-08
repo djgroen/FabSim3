@@ -587,3 +587,24 @@ snellius:
   stat: >-
     squeue -u $username --Format=JobID:.10,Partition:.11,Name:.70,UserName:.10,State:.8,TimeUsed:.13,TimeLimit:.9,NumNodes:.6,Reason
     --noheader
+
+
+young: #MMM Hub SGE Cluster at UCL
+  remote: "young.hpc.ucl.ac.uk"
+  manual_ssh: true
+  manual_sshpass: false
+  job_dispatch: "qsub"
+  stat: "qstat"
+  cancel_job_command: "qdel"
+  batch_header: "sge-young"
+  run_command: "mpirun -np $cores"
+  corespernode: 40
+  taskspernode: 40
+  cores: 40
+  job_wall_time: "02:00:00"
+  home_path_template: "/lustre/home/$username/Scratch"
+  runtime_path_template: "/lustre/home/$username/Scratch"
+  modules:
+    all:
+      - "python/3.9.10"
+      - "mpi/intel/2018/update3/intel"
