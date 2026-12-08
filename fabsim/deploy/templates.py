@@ -199,8 +199,7 @@ def template(pattern: str, number_of_iterations: Optional[int] = 1) -> str:
     # print(env.flee_location)
     try:
         for i in range(0, number_of_iterations):
-            # template = Template(pattern).substitute(env)
-            template = Template(pattern).safe_substitute(env)
+            template = Template(pattern).substitute(env)
             pattern = template
 
         return template
@@ -211,7 +210,7 @@ def template(pattern: str, number_of_iterations: Optional[int] = 1) -> str:
                 Template(pattern).safe_substitute(env)
             )
         )
-        print("ERROR: FABSIM_TEMPLATE_KEYERROR")
+        print("WARNING: FABSIM_TEMPLATE_KEYERROR")
         print(
             "Template variables were not found in FabSim env dictionary: \
             These variables need to be added, with a default value set."
@@ -226,8 +225,7 @@ def template(pattern: str, number_of_iterations: Optional[int] = 1) -> str:
         )
 
         sys.tracebacklimit = 0
-        raise KeyError
-        # sys.exit()
+        #raise KeyError
 
 
 def get_template_cache_stats():

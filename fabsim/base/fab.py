@@ -1294,15 +1294,15 @@ def ensemble2campaign(
     # to the EasyVVUQ campaign dir
     if int(skip) > 0:
         # all run directories
-        runs = os.listdir("{}/RUNS/".format(results_dir))
-        for run in runs:
+        runs = os.listdir(f"{results_dir}/RUNS/")
+        for r in runs:
             # extract X from run_X
-            run_id = int(run.split("_")[-1])
+            run_id = int(r.split("_")[-1])
             # if X > skip copy results back
             if run_id > int(skip):
                 local(
                     "rsync -pthrvz {}/RUNS/{} {}/runs".format(
-                        results_dir, run, campaign_dir
+                        results_dir, r, campaign_dir
                     )
                 )
     # copy all runs from FabSim results directory to campaign directory
@@ -1903,8 +1903,8 @@ def run_slurm_array():
     # Write task list file
     task_list_file = array_tmp_dir / f"task_list_{run_name}.txt"
     with open(task_list_file, "w") as f:
-        for task in task_list_content:
-            f.write(f"{task}\n")
+        for t in task_list_content:
+            f.write(f"{t}\n")
 
     # Set environment variables for template
     env.array_remote_dir = Path(env.results_path) / run_name / "SLURM_ARRAY"

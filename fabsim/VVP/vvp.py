@@ -3,6 +3,7 @@
 # These patterns should be purposed for specific settings.
 # As such, they do not contain a @task descriptor.
 import os
+import sys
 from collections import OrderedDict
 from pprint import pprint
 
@@ -406,8 +407,9 @@ def sif_vvp(
         sys.exit()
 
     for i in range(0, len(results_dirs)):
+      for j in range(0, len(sif_dirs)):
         ri = results_dirs[i]
-        si = sif_dirs[0]
+        si = sif_dirs[j]
 
         scores = []
 
@@ -422,7 +424,7 @@ def sif_vvp(
 
         for item in items:
             if os.path.isdir(os.path.join(ri, item)):
-                if os.path.isdir(os.path.join(sif_dir, item)):
+                if os.path.isdir(os.path.join(si, item)):
                     print(os.path.join(ri, item))
                     print(os.path.join(si, item))
                     scores.append(
