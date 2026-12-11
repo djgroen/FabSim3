@@ -6,7 +6,6 @@ import tempfile
 import textwrap
 import threading
 import time
-import shutil
 from pathlib import Path
 from pprint import pformat, pprint
 from shutil import copy, copyfile, rmtree
